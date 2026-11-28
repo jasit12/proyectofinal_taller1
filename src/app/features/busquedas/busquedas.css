@@ -1,0 +1,7 @@
+/*filtros verticales sobre el listado segun la pantalla b-20*/
+.buscador {max-width:560px;margin:0 auto 28px;display:grid;gap:12px;border:1px solid var(--borde);padding:20px;border-radius:8px;}
+.buscador label {display:grid;gap:5px;}
+.buscador input,.buscador select {width:100%;min-width:0;padding:9px 12px;border:1px solid var(--borde);border-radius:10px;background:var(--papel);font-size:14px;}
+.resultados {border:1px solid var(--borde);border-radius:8px;padding:20px;}
+.resultados a {font-weight:600;color:var(--color-primario);}
+.resultados td p {margin:8px 0;color:var(--tinta-suave);}

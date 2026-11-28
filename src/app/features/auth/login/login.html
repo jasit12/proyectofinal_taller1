@@ -1,0 +1,72 @@
+<!--flujo: los eventos de esta vista llaman a login.ts; los datos del componente actualizan la pantalla-->
+<!--modal de login b-3.1-->
+<!--keydown.escape llama a cancelarlogin en el componente de esta vista--><div class="overlay-modal" (keydown.escape)="cancelarLogin()">
+
+  <div
+    class="login-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="login-titulo">
+
+    <img
+      src="logo-verde.png"
+      alt=""
+      class="dialog-logo" />
+
+    <h2
+      class="dialog-title"
+      id="login-titulo">
+      Conectarse al sistema
+    </h2>
+
+    <div class="form-group">
+      <label for="login-usuario">Usuario</label>
+
+      <!--keyup.enter llama a aceptarlogin en el componente de esta vista--><input
+        id="login-usuario"
+        type="text"
+        autocomplete="username"
+        autofocus
+        [(ngModel)]="credenciales.usuario"
+        (keyup.enter)="aceptarLogin()" />
+    </div>
+
+    <div class="form-group">
+      <label for="login-password">Contraseña</label>
+
+      <!--keyup.enter llama a aceptarlogin en el componente de esta vista--><input
+        id="login-password"
+        type="password"
+        autocomplete="current-password"
+        [(ngModel)]="credenciales.password"
+        (keyup.enter)="aceptarLogin()" />
+    </div>
+
+    <div
+      class="error-message"
+      role="alert"
+      *ngIf="mensajeError">
+      {{ mensajeError }}
+    </div>
+
+    <div class="dialog-buttons">
+
+      <!--click llama a cancelarlogin en el componente de esta vista--><button
+        type="button"
+        class="btn-secundario"
+        (click)="cancelarLogin()">
+        Cancelar
+      </button>
+
+      <!--click llama a aceptarlogin en el componente de esta vista--><button
+        type="button"
+        class="btn-blue"
+        (click)="aceptarLogin()">
+        Conectarse
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

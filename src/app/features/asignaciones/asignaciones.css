@@ -1,0 +1,9 @@
+/*dos listas con filtros y paginacion independientes*/
+.listas-asignacion {display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+.listas-asignacion section {min-width:0;}
+.listas-asignacion input[type=text],.listas-asignacion input:not([type]) {width:100%;max-width:210px;padding:9px 12px;border:1px solid var(--borde);border-radius:10px;background:var(--papel);font-size:14px;}
+.filtros-destino {display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.listas-asignacion > section > label,.filtros-destino {min-height:80px;align-content:center;}
+.listas-asignacion > section > label,.filtros-destino > label {display:flex;flex-direction:column;gap:5px;align-items:flex-start;font-size:13px;font-weight:500;color:var(--tinta-suave);}
+.listas-asignacion .tabla {margin-top:16px;}
+@media(max-width:760px){.listas-asignacion{grid-template-columns:1fr;}}

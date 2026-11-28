@@ -1,0 +1,21 @@
+<!--flujo: los eventos de esta vista llaman a roles.ts; los datos del componente actualizan la pantalla-->
+<!--gestion de roles-->
+<section class="pagina"><h1 class="titulo">Gestión de roles</h1>
+ <div *ngIf="aviso" class="aviso" [class.aviso-error]="avisoError" role="status">{{aviso}}</div>
+ <div class="barra"><div class="campo-filtro"><label for="catalogo-filtro">Filtro</label><!--keyup.enter llama a buscar en el componente de esta vista--><input id="catalogo-filtro" [(ngModel)]="filtro" (keyup.enter)="buscar()" placeholder="Nombre"></div>
+ <fieldset class="radios"><legend class="solo-lector">Estado</legend><label *ngFor="let opcion of [{valor:1,texto:'Activos'},{valor:0,texto:'Bajas'},{valor:-1,texto:'Todos'}]"><!--ngmodelchange llama a buscar en el componente de esta vista--><input type="radio" name="estado" [value]="opcion.valor" [ngModel]="estado" (ngModelChange)="estado=$event;buscar()">{{opcion.texto}}</label></fieldset>
+ <!--click llama a abrir en el componente de esta vista--><button type="button" class="btn-nuevo" [disabled]="guardando" (click)="abrir()">＋ Nuevo rol</button></div>
+ <p *ngIf="errorLista" class="mensaje-error" role="alert">{{errorLista}} <!--click llama a cargar en el componente de esta vista--><button type="button" (click)="cargar()">Reintentar</button></p>
+ <div class="tabla-caja"><table class="tabla"><thead><tr><th>Nombre</th><th class="centro">Estado</th><th class="centro">M</th><th class="centro">B</th><th class="centro">H</th></tr></thead><tbody>
+ <tr *ngFor="let registro of registros" [class.fila-baja]="registro.estado===0"><td>{{registro.nombre}}</td><td class="centro"><span [title]="registro.estado===1?'Activo':'Dado de baja'">{{registro.estado===1?'👍':'👎'}}</span></td>
+ <td class="centro"><!--click llama a abrir en el componente de esta vista--><button type="button" class="btn-icono" title="Modificar" [disabled]="guardando" (click)="abrir(registro)">✏️</button></td>
+ <td class="centro"><!--click llama a pedirestado en el componente de esta vista--><button *ngIf="registro.estado===1" type="button" class="btn-icono" title="Dar de baja" [disabled]="guardando" (click)="pedirEstado(registro,false)">🗑️</button></td>
+ <td class="centro"><!--click llama a pedirestado en el componente de esta vista--><button *ngIf="registro.estado===0" type="button" class="btn-icono" title="Habilitar" [disabled]="guardando" (click)="pedirEstado(registro,true)">♻️</button></td>
+ </tr>
+ <tr *ngIf="!cargando&&!registros.length&&!errorLista"><td colspan="5" class="vacio">No hay registros con estos filtros.</td></tr><tr *ngIf="cargando"><td colspan="5">Cargando…</td></tr>
+ </tbody></table></div>
+ <nav class="paginador" *ngIf="totalPaginas>0" aria-label="Paginación"><!--click llama a ir en el componente de esta vista--><button type="button" class="pag" [disabled]="pagina===0" (click)="ir(pagina-1)">«</button><!--click llama a ir en el componente de esta vista--><button type="button" class="pag" *ngFor="let numero of paginas" [class.pag-activa]="numero===pagina" (click)="ir(numero)">{{numero+1}}</button><!--click llama a ir en el componente de esta vista--><button type="button" class="pag" [disabled]="pagina>=totalPaginas-1" (click)="ir(pagina+1)">»</button><span class="total">{{total}} registros</span></nav>
+</section>
+<!--el componente hijo envia eventos al padre para continuar la operacion--><app-roles-form *ngIf="formulario" [registro]="editando" [guardando]="guardando" [error]="errorFormulario" (guardar)="pedirGuardar($event)" (cancelar)="cerrar()"></app-roles-form>
+<!--el componente hijo envia eventos al padre para continuar la operacion--><app-confirm-dialog *ngIf="confirmacion" [mensaje]="confirmacion.mensaje" (aceptar)="aceptar()" (cancelar)="confirmacion=null"></app-confirm-dialog>
+

@@ -1,0 +1,8 @@
+/*distribucion del formulario de textos, conservando los estilos existentes*/
+.texto-form {width:100%;max-width:620px;max-height:90vh;overflow:auto;}
+.columnas {display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.sin-borde {border:0;padding:0;margin:0;}
+.campo select,.campo textarea {width:100%;padding:10px 12px;border:1px solid var(--borde);border-radius:10px;background:var(--papel);font-size:15px;}
+.opcion {display:inline-flex;gap:6px;margin:8px;}
+.barra select {max-width:210px;}
+@media(max-width:600px){.columnas{grid-template-columns:1fr;}}

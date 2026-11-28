@@ -1,0 +1,36 @@
+/*estilos de confirm-dialog; definen la apariencia de la vista*/
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(23, 58, 47, 0.55);
+}
+.dialogo {
+  width: 100%;
+  max-width: 380px;
+  padding: 26px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+.mensaje {
+  margin: 0;
+  font-family: var(--font-titulo);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+.botones { display: flex; gap: 10px; margin-top: 24px; }
+.btn-primario, .btn-claro {
+  flex: 1; padding: 10px 14px; border: 1px solid transparent; border-radius: 10px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.btn-primario { background: var(--color-primario); color: #fff; }
+.btn-primario:hover { background: var(--verde-oscuro); }
+.btn-claro { background: #fff; color: var(--color-primario); border-color: var(--borde); }
+.btn-claro:hover { background: var(--bruma); }

@@ -1,0 +1,93 @@
+<!--flujo: los eventos de esta vista llaman a acceso-dialog.ts; los datos del componente actualizan la pantalla-->
+<!--datos de acceso b-4.5 y b-4.6-->
+<!--keydown.escape llama a cancelaracceso en el componente de esta vista--><div
+  class="modal-fondo"
+  (keydown.escape)="cancelarAcceso()">
+
+  <div
+    class="modal-caja"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="acceso-titulo">
+
+    <h2
+      class="modal-titulo"
+      id="acceso-titulo">
+      {{ accesoNuevo
+        ? 'Asignar datos de acceso'
+        : 'Modificar datos de acceso' }}
+    </h2>
+
+    <p class="persona-acceso">
+      {{ nombreCompleto() }}
+    </p>
+
+    <div class="campo">
+      <label for="a-login">
+        Nombre del Usuario
+      </label>
+
+      <input
+        id="a-login"
+        type="text"
+        maxlength="15"
+        autocomplete="off"
+        [(ngModel)]="acceso.login"
+        [disabled]="!accesoNuevo" />
+    </div>
+
+    <div class="campo">
+      <label for="a-pass">
+        Password
+      </label>
+
+      <input
+        id="a-pass"
+        type="password"
+        autocomplete="new-password"
+        [(ngModel)]="acceso.passwd" />
+    </div>
+
+    <div class="campo">
+      <label for="a-repetir">
+        Repetir Password
+      </label>
+
+      <!--keyup.enter llama a pedirguardar en el componente de esta vista--><input
+        id="a-repetir"
+        type="password"
+        autocomplete="new-password"
+        [(ngModel)]="acceso.repetir"
+        (keyup.enter)="pedirGuardar()" />
+    </div>
+
+    <div
+      class="mensaje-error"
+      role="alert"
+      *ngIf="errorLocal || error">
+      {{ errorLocal || error }}
+    </div>
+
+    <div class="modal-botones">
+
+      <!--click llama a cancelaracceso en el componente de esta vista--><button
+        type="button"
+        class="btn-claro"
+        [disabled]="guardando"
+        (click)="cancelarAcceso()">
+        Cancelar
+      </button>
+
+      <!--click llama a pedirguardar en el componente de esta vista--><button
+        type="button"
+        class="btn-primario"
+        [disabled]="guardando"
+        (click)="pedirGuardar()">
+        {{ guardando ? 'Guardando…' : (accesoNuevo ? 'Guardar' : 'Modificar') }}
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

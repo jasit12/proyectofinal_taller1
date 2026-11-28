@@ -1,0 +1,87 @@
+/*estilos de usuarios; definen la apariencia de la vista*/
+:host { display: block; width: 100%; max-width: 1100px; align-self: flex-start; }
+
+.pagina { position: relative; background: #fff; border: 1px solid var(--borde); border-radius: 16px; padding: 22px 24px; }
+.titulo { margin: 0 0 16px; font-family: var(--font-titulo); font-size: 24px; font-weight: 600; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/*barra de filtros*/
+.barra { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 18px; margin-bottom: 18px; }
+.campo-filtro { display: flex; flex-direction: column; gap: 5px; }
+.campo-filtro label { font-size: 13px; font-weight: 500; color: var(--tinta-suave); }
+.barra > label, .campo-filtro > label:has(input), .campo-filtro > label:has(select) {
+  display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 500; color: var(--tinta-suave);
+}
+.barra > label > input, .barra > label > select {
+  min-width: 145px; max-width: 210px; padding: 9px 12px; border: 1px solid var(--borde); border-radius: 10px; background: var(--papel); font-size: 14px; color: var(--tinta);
+}
+.barra > label:has(input[type='radio']) { flex-direction: row; align-items: center; gap: 5px; padding-bottom: 8px; color: var(--tinta); font-size: 14px; }
+.barra > label > input[type='radio'] { min-width: 0; padding: 0; }
+.campo-filtro input, .campo-filtro select {
+  min-width: 190px; padding: 9px 12px; border: 1px solid var(--borde); border-radius: 10px; background: var(--papel); font-size: 14px;
+}
+.radios { display: flex; gap: 14px; margin: 0; padding: 0 0 8px; border: 0; font-size: 14px; }
+.radios label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.btn-nuevo {
+  margin-left: auto; padding: 10px 16px; border: 0; border-radius: 10px; background: var(--color-primario); color: #fff; font-weight: 600; font-size: 14px; cursor: pointer;
+}
+.btn-nuevo:hover { background: var(--verde-oscuro); }
+.pagina:has(> .barra > .btn-nuevo) > :is(.titulo, h2) { min-height: 40px; padding-right: 190px; }
+.barra > .btn-nuevo { position: absolute; top: 22px; right: 24px; }
+
+/*tabla de personas*/
+.tabla-caja { overflow-x: auto; border: 1px solid var(--borde); border-radius: 12px; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabla th { padding: 10px 12px; background: var(--bruma); text-align: left; font-weight: 600; color: var(--verde-oscuro); white-space: nowrap; }
+.tabla td { padding: 8px 12px; border-top: 1px solid var(--borde); vertical-align: middle; }
+.tabla tbody tr:has(input[type='radio']:checked) { background: var(--bruma); }
+.pagina > section { margin-top: 24px; }
+:host > app-libros + .pagina { margin-top: 20px; }
+.pagina h2 { margin: 0 0 14px; font-family: var(--font-titulo); font-size: 20px; font-weight: 600; }
+.tabla .centro { text-align: center; }
+.fila-baja { background: #FAF6F5; color: var(--tinta-suave); }
+.nombre { font-weight: 600; }
+.detalle { font-size: 12.5px; color: var(--tinta-suave); }
+.vacio { padding: 28px 12px; text-align: center; color: var(--tinta-suave); }
+
+.foto { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--bruma); display: block; }
+.foto-defecto { display: flex; align-items: center; justify-content: center; background: var(--bruma); color: var(--color-primario); }
+.icono-estado { font-size: 18px; }
+
+.btn-icono {
+  display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0;
+  border: 1px solid transparent; border-radius: 8px; background: transparent; font-size: 17px; cursor: pointer;
+}
+.btn-icono:hover { background: var(--bruma); border-color: var(--borde); }
+.candado.sin-acceso { opacity: 0.55; }
+
+/*paginador*/
+.paginador { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 16px; }
+.pag { min-width: 36px; height: 36px; padding: 0 8px; border: 1px solid var(--borde); border-radius: 8px; background: #fff; color: var(--color-primario); font-weight: 600; cursor: pointer; }
+.pag:hover:not(:disabled) { background: var(--bruma); }
+.pag:disabled { opacity: 0.4; cursor: default; }
+.pag-activa { background: var(--color-primario); border-color: var(--color-primario); color: #fff; }
+.pag-activa:hover:not(:disabled) { background: var(--color-primario); }
+.total { margin-left: 10px; font-size: 13px; color: var(--tinta-suave); }
+.paginador > span { margin-left: 10px; font-size: 13px; color: var(--tinta-suave); }
+button:disabled { cursor: default; opacity: 0.5; }
+
+.mensaje-error {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 14px; padding: 10px 12px;
+  border-radius: 10px; background: #FBECEA; color: var(--error); font-size: 14px;
+}
+.btn-claro { padding: 10px 14px; border: 1px solid var(--borde); border-radius: 10px; background: #fff; color: var(--color-primario); font-size: 14px; font-weight: 600; cursor: pointer; }
+.btn-claro:hover { background: var(--bruma); }
+ 
+
+@media screen and (max-width: 600px) {
+  .btn-nuevo { margin-left: 0; width: 100%; }
+  .barra > .btn-nuevo { position: static; }
+  .pagina:has(> .barra > .btn-nuevo) > :is(.titulo, h2) { min-height: 0; padding-right: 0; }
+  .pagina { padding: 16px; }
+  .barra > label, .campo-filtro, .barra > label > input, .barra > label > select { width: 100%; max-width: none; min-width: 0; }
+  .barra > label:has(input[type='radio']), .barra > label > input[type='radio'] { width: auto; }
+}
+
+.aviso { margin-bottom: 14px; padding: 10px 14px; border-radius: 10px; background: #E4F3EB; color: var(--verde-oscuro); font-size: 14px; }
+.aviso-error { background: #FBECEA; color: var(--error); }

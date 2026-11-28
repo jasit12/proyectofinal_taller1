@@ -1,0 +1,169 @@
+<!--flujo: los eventos de esta vista llaman a usuarios.ts; los datos del componente actualizan la pantalla-->
+<!--pantalla de gestion de usuarios-->
+<section class="pagina" aria-labelledby="titulo-usuarios" *ngIf="!sinPermiso">
+
+  <h1 class="titulo" id="titulo-usuarios">Gestión Usuarios</h1>
+
+  <!--mensaje de aviso-->
+  <div class="aviso" *ngIf="aviso" [class.aviso-error]="avisoEsError" role="status">{{ aviso }}</div>
+
+  <!--barra de filtros-->
+  <div class="barra">
+    <!--filtro por nombre (enter)-->
+    <div class="campo-filtro">
+      <label for="filtro">Filtro</label>
+      <!--keyup.enter llama a buscar en el componente de esta vista--><input id="filtro" type="text" placeholder="Nombre y apellidos…" [(ngModel)]="filtro" (keyup.enter)="buscar()" />
+    </div>
+
+    <!--filtro por tipo de personal-->
+    <div class="campo-filtro">
+      <label for="tipo">Tipo personal</label>
+      <!--ngmodelchange llama a buscar en el componente de esta vista--><select id="tipo" [ngModel]="tipo" (ngModelChange)="tipo = $event; buscar()">
+        <option value="T">Todos</option>
+        <option value="A">Administrativos</option>
+        <option value="P">Público</option>
+      </select>
+    </div>
+
+    <!--filtro por estado-->
+    <fieldset class="radios">
+      <legend class="solo-lector">Estado</legend>
+      <label><!--ngmodelchange llama a buscar en el componente de esta vista--><input type="radio" name="estado" [value]="1" [ngModel]="estado" (ngModelChange)="estado = $event; buscar()" /> Activos</label>
+      <label><!--ngmodelchange llama a buscar en el componente de esta vista--><input type="radio" name="estado" [value]="0" [ngModel]="estado" (ngModelChange)="estado = $event; buscar()" /> Bajas</label>
+      <label><!--ngmodelchange llama a buscar en el componente de esta vista--><input type="radio" name="estado" [value]="-1" [ngModel]="estado" (ngModelChange)="estado = $event; buscar()" /> Todos</label>
+    </fieldset>
+<!--boton para agregar personal-->
+
+    <!--click llama a abrirnuevo en el componente de esta vista--><button type="button" class="btn-nuevo" (click)="abrirNuevo()">
+      <span aria-hidden="true">＋</span> Nuevo personal
+    </button>
+  </div>
+
+  <!--error de la lista-->
+  <div class="mensaje-error" role="alert" *ngIf="errorLista">
+    {{ errorLista }}
+    <!--click llama a recargar en el componente de esta vista--><button type="button" class="btn-claro btn-chico" (click)="recargar()">Reintentar</button>
+  </div>
+
+  <!--tabla de personas-->
+  <div class="tabla-caja">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Foto</th>
+          <th>Apellidos y Nombres</th>
+          <th class="centro">Estado</th>
+          <th class="centro" title="Modificar">M</th>
+          <th class="centro" title="Eliminar">B</th>
+          <th class="centro" title="Habilitar">H</th>
+          <th class="centro" title="Visualizar / Imprimir">V</th>
+          <th class="centro" title="Datos de acceso">K</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of personas" [class.fila-baja]="p.estado === 0">
+
+          <!--foto-->
+          <td>
+            <img *ngIf="fotos[p.codper]; else sinFoto" class="foto" [src]="fotos[p.codper]" alt="Foto de {{ nombreCompleto(p) }}" />
+            <ng-template #sinFoto>
+              <span class="foto foto-defecto" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+              </span>
+            </ng-template>
+          </td>
+
+          <td>
+            <div class="nombre">{{ nombreCompleto(p) }}</div>
+            <div class="detalle">{{ etiquetaTipo(p.tipoper) }}<span *ngIf="p.cedula"> · CI {{ p.cedula }}</span></div>
+          </td>
+
+          <!--estado-->
+          <td class="centro">
+            <span class="icono-estado" [title]="p.estado === 1 ? 'Activo' : 'Dado de baja'">{{ p.estado === 1 ? '👍' : '👎' }}</span>
+          </td>
+
+          <!--modificar-->
+          <td class="centro">
+            <!--click llama a abrirmodificar en el componente de esta vista--><button type="button" class="btn-icono" title="Modificar datos" aria-label="Modificar a {{ nombreCompleto(p) }}" (click)="abrirModificar(p)">✏️</button>
+          </td>
+
+          <!--eliminar-->
+          <td class="centro">
+            <!--click llama a pedireliminar en el componente de esta vista--><button type="button" class="btn-icono" *ngIf="p.estado === 1" title="Eliminar" aria-label="Eliminar a {{ nombreCompleto(p) }}" (click)="pedirEliminar(p)">🗑️</button>
+          </td>
+
+          <!--habilitar-->
+          <td class="centro">
+            <!--click llama a pedirhabilitar en el componente de esta vista--><button type="button" class="btn-icono" *ngIf="p.estado === 0" title="Habilitar" aria-label="Habilitar a {{ nombreCompleto(p) }}" (click)="pedirHabilitar(p)">♻️</button>
+          </td>
+
+          <!--visualizar o imprimir-->
+          <td class="centro">
+            <!--click llama a verpersona en el componente de esta vista--><button type="button" class="btn-icono" title="Visualizar o imprimir" aria-label="Ver datos de {{ nombreCompleto(p) }}" (click)="verPersona(p)">🖨️</button>
+          </td>
+
+          <!--datos de acceso-->
+          <td class="centro">
+            <!--click llama a abriracceso en el componente de esta vista--><button type="button" class="btn-icono candado" [class.sin-acceso]="!p.conAcceso"
+                    [title]="p.conAcceso ? 'Modificar datos de acceso (' + p.login + ')' : 'Asignar datos de acceso'"
+                    [attr.aria-label]="p.conAcceso ? 'Modificar datos de acceso de ' + nombreCompleto(p) : 'Asignar datos de acceso a ' + nombreCompleto(p)"
+                    (click)="abrirAcceso(p)">{{ p.conAcceso ? '🔐' : '🔓' }}</button>
+          </td>
+        </tr>
+
+        <tr *ngIf="!cargando && personas.length === 0 && !errorLista">
+          <td colspan="8" class="vacio">No hay personas para mostrar con estos filtros.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!--paginador-->
+  <nav class="paginador" *ngIf="totalPaginas > 0" aria-label="Paginación">
+    <!--click llama a irapagina en el componente de esta vista--><button type="button" class="pag" [disabled]="pagina === 0" (click)="irAPagina(pagina - 1)" aria-label="Página anterior">«</button>
+    <!--click llama a irapagina en el componente de esta vista--><button type="button" class="pag" *ngFor="let n of paginasVisibles" [class.pag-activa]="n === pagina"
+            [attr.aria-current]="n === pagina ? 'page' : null" (click)="irAPagina(n)">{{ n + 1 }}</button>
+    <!--click llama a irapagina en el componente de esta vista--><button type="button" class="pag" [disabled]="pagina >= totalPaginas - 1" (click)="irAPagina(pagina + 1)" aria-label="Página siguiente">»</button>
+    <span class="total">{{ totalElementos }} persona{{ totalElementos === 1 ? '' : 's' }}</span>
+  </nav>
+</section>
+
+  <!--aviso sin permiso-->
+  <section class="pagina" *ngIf="sinPermiso" role="alert">
+    <h1 class="titulo">Sin permiso</h1>
+    <p>Su rol no tiene permiso para usar esta opción. Conéctese con un usuario administrador.</p>
+  </section>
+
+  <!--formulario b-4.1 y b-4.2-->
+  <!--el componente hijo envia eventos al padre para continuar la operacion--><app-persona-form-dialog
+    *ngIf="mostrarFormulario"
+    [modo]="modo"
+    [persona]="personaEditando"
+    [error]="errorFormulario"
+    [guardando]="guardandoPersona"
+    (guardar)="pedirGuardarPersona($event)"
+    (cancelar)="cerrarFormulario()">
+  </app-persona-form-dialog>
+
+  <!--confirmacion (b-5)-->
+  <!--el componente hijo envia eventos al padre para continuar la operacion--><app-confirm-dialog *ngIf="confirmacion" [mensaje]="confirmacion.mensaje"
+                    (aceptar)="aceptarConfirmacion()" (cancelar)="confirmacion = null"></app-confirm-dialog>
+
+  <!--datos de acceso b-4.5 y b-4.6-->
+  <!--el componente hijo envia eventos al padre para continuar la operacion--><app-acceso-dialog
+    *ngIf="personaAcceso"
+    [persona]="personaAcceso"
+    [error]="errorAcceso"
+    [guardando]="guardandoAcceso"
+    (guardar)="pedirGuardarAcceso($event)"
+    (cancelar)="cerrarAcceso()">
+  </app-acceso-dialog>
+
+  <!--ficha de la persona-->
+  <!--el componente hijo envia eventos al padre para continuar la operacion--><app-persona-view-dialog
+    *ngIf="personaVista"
+    [persona]="personaVista"
+    [foto]="fotos[personaVista.codper] || null"
+    (cerrar)="cerrarVista()">
+  </app-persona-view-dialog>

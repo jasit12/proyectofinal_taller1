@@ -1,0 +1,11 @@
+<!--flujo: los eventos de esta vista llaman a confirm-dialog.ts; los datos del componente actualizan la pantalla-->
+<!--ventana de confirmacion-->
+<div class="fondo">
+  <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="confirmar-mensaje">
+    <p class="mensaje" id="confirmar-mensaje">{{ mensaje }}</p>
+    <div class="botones">
+      <!--click llama a emit en el componente de esta vista--><button type="button" class="btn-claro" (click)="cancelar.emit()">Cancelar</button>
+      <!--click llama a emit en el componente de esta vista--><button type="button" class="btn-primario" (click)="aceptar.emit()">Aceptar</button>
+    </div>
+  </div>
+</div>

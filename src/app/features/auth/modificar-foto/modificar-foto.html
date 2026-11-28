@@ -1,0 +1,82 @@
+<!--flujo: los eventos de esta vista llaman a modificar-foto.ts; los datos del componente actualizan la pantalla-->
+<!--modal para modificar la foto b-3.2-->
+<!--keydown.escape llama a cancelarmodificarfoto en el componente de esta vista--><div
+  class="overlay-modal"
+  (keydown.escape)="cancelarModificarFoto()">
+
+  <div
+    class="login-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="foto-titulo"
+    [attr.aria-busy]="guardandoFoto">
+
+    <h2
+      class="dialog-title"
+      id="foto-titulo">
+      Modificar foto
+    </h2>
+
+    <div class="form-group">
+      <label for="foto-nombre">
+        Nueva foto
+      </label>
+
+      <input
+        id="foto-nombre"
+        type="text"
+        readonly
+        [value]="archivoFotoSeleccionado?.name || 'Ningún archivo seleccionado'" />
+    </div>
+
+    <!--change llama a seleccionararchivofoto en el componente de esta vista--><input
+      #selectorFoto
+      type="file"
+      accept="image/jpeg,image/png"
+      hidden
+      [disabled]="guardandoFoto"
+      (change)="seleccionarArchivoFoto($event)" />
+
+    <!--click llama a click en el componente de esta vista--><button
+      type="button"
+      class="btn-secundario"
+      [disabled]="guardandoFoto"
+      (click)="selectorFoto.click()">
+      Seleccionar imagen
+    </button>
+
+    <p>
+      Formatos permitidos: JPG o PNG.
+      Tamaño máximo: 5 MB.
+    </p>
+
+    <div
+      class="error-message"
+      role="alert"
+      *ngIf="errorFoto">
+      {{ errorFoto }}
+    </div>
+
+    <div class="dialog-buttons">
+
+      <!--click llama a cancelarmodificarfoto en el componente de esta vista--><button
+        type="button"
+        class="btn-secundario"
+        [disabled]="guardandoFoto"
+        (click)="cancelarModificarFoto()">
+        Cancelar
+      </button>
+
+      <!--click llama a guardarmodificarfoto en el componente de esta vista--><button
+        type="button"
+        class="btn-blue"
+        [disabled]="guardandoFoto"
+        (click)="guardarModificarFoto()">
+        {{ guardandoFoto ? 'Guardando…' : 'Modificar' }}
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,43 @@
+/*estilos de styles; definen la apariencia de la vista*/
+html, body { margin: 0; padding: 0; height: 100%; }
+* { box-sizing: border-box; }
+
+/*colores y fuentes*/
+:root {
+  --color-primario: #2E5E4E;
+  --verde-oscuro: #173A2F;
+  --salvia: #A9CDBB;
+  --bruma: #E4EEE8;
+  --papel: #F3F6F4;
+  --tinta: #1C2B25;
+  --tinta-suave: #5B6E65;
+  --borde: #D5E0DA;
+  --laton: #C49A45;
+  --error: #B3382C;
+  --sidebar-ancho: 260px;
+  --font-texto: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-titulo: 'Literata', Georgia, 'Times New Roman', serif;
+}
+
+body {
+  font-family: var(--font-texto);
+  color: var(--tinta);
+  background: var(--papel);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select { font: inherit; }
+:focus-visible { outline: 2px solid var(--laton); outline-offset: 2px; }
+
+/*sin animaciones si el usuario lo pide*/
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/*imprime solo la ficha*/
+@media print {
+  body * { visibility: hidden; }
+  .area-imprimir, .area-imprimir * { visibility: visible; }
+  .area-imprimir { position: fixed; left: 0; top: 0; width: 100%; max-width: none; box-shadow: none; padding: 24px; }
+  .no-imprimir { display: none !important; }
+}

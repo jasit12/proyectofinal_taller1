@@ -1,0 +1,134 @@
+<!--flujo: los eventos de esta vista llaman a main-layout.ts; los datos del componente actualizan la pantalla-->
+<div class="layout-container">
+
+  <!--fondo oscuro del menu en pantallas chicas-->
+  <!--click llama a togglemenu en el componente de esta vista--><div class="scrim" *ngIf="menuAbierto" (click)="toggleMenu()"></div>
+
+  <!--menu lateral-->
+  <aside class="sidebar" id="menu-lateral" [class.sidebar-cerrado]="!menuAbierto">
+
+    <!--logo-->
+    <a class="logo-area" routerLink="/busquedas" aria-label="Inicio: búsqueda digital">
+      <img src="logo-blanco.png" alt="" class="logo-img" />
+      <span class="logo-nombre">Biblioteca</span>
+    </a>
+
+    <!--menu segun el rol seleccionado-->
+    <nav class="menu-dinamico" aria-label="Menú principal">
+      <div class="menu-vacio" *ngIf="errorMenu" role="alert">
+        {{ errorMenu }}
+        <!--click llama a cargarmenu en el componente de esta vista--><button type="button" class="btn-conectarse" (click)="cargarMenu()">Reintentar</button>
+      </div>
+      <p class="menu-vacio" *ngIf="!rolSeleccionado && !errorMenu">
+        {{ usuario.conectado ? 'No tiene opciones disponibles.' : 'Conéctese para ver sus opciones.' }}
+      </p>
+
+      <p class="menu-vacio" *ngIf="rolSeleccionado && rolSeleccionado.menus.length === 0">No tiene opciones disponibles.</p>
+      <div class="menu-grupo" *ngFor="let menu of menusOrdenados()">
+        <div class="menu-grupo-titulo">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>
+          {{ menu.nombre }}
+        </div>
+        <ul class="menu-grupo-opciones">
+          <ng-container *ngFor="let proceso of menu.procesos"><li *ngIf="mostrarProceso(proceso)">
+            <a *ngIf="rutaDisponible(proceso.enlace); else noDisponible" [routerLink]="proceso.enlace" routerLinkActive="activo" [routerLinkActiveOptions]="{exact:proceso.enlace !== '/prestamos'}">{{ proceso.nombre }}</a>
+            <ng-template #noDisponible><span aria-disabled="true" title="Opción no disponible">{{ proceso.nombre }} · No disponible</span></ng-template>
+          </li></ng-container>
+        </ul>
+      </div>
+    </nav>
+
+  </aside>
+
+  <!--cabecera y contenido-->
+  <div class="content-column">
+
+    <!--cabecera-->
+    <header class="top-header">
+      <!--boton para abrir o cerrar el menu-->
+      <!--click llama a togglemenu en el componente de esta vista--><button type="button" class="btn-hamburguesa" (click)="toggleMenu()"
+              aria-label="Abrir o cerrar el menú" aria-controls="menu-lateral" [attr.aria-expanded]="menuAbierto">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <!--fecha literal-->
+      <div class="fecha-literal">
+        {{ fechaLiteral }} {{ saludo }}
+      </div>
+
+      <div class="header-right">
+        <!--lista de roles-->
+        <!--change llama a seleccionarrol, any en el componente de esta vista--><select class="select-roles" aria-label="Rol activo" *ngIf="roles.length > 0"
+                [value]="rolSeleccionado?.codr" (change)="seleccionarRol($any($event.target).value)">
+          <option *ngFor="let rol of roles" [value]="rol.codr">{{ rol.nombre }}</option>
+        </select>
+
+        <!--icono de usuario-->
+        <!--click llama a togglemodalusuario en el componente de esta vista--><button type="button" class="user-icon" (click)="toggleModalUsuario()"
+                aria-label="Cuenta de usuario" [attr.aria-expanded]="mostrarPopupUsuario">
+          <img *ngIf="fotoSrc" [src]="fotoSrc" alt="" class="user-icon-foto" />
+          <svg *ngIf="!fotoSrc" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        </button>
+
+        <!--popup de usuario-->
+        <!--click llama a togglemodalusuario en el componente de esta vista--><div class="popup-backdrop" *ngIf="mostrarPopupUsuario" (click)="toggleModalUsuario()"></div>
+        <div class="popup-usuario" *ngIf="mostrarPopupUsuario">
+          <div class="popup-perfil">
+            <div class="popup-foto-box">
+              <img *ngIf="fotoSrc" [src]="fotoSrc" alt="Foto del usuario" class="foto-usuario" />
+              <div class="foto-placeholder" *ngIf="!fotoSrc">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+              </div>
+            </div>
+            <div class="popup-nombre">{{ usuario.nombreCompleto }}</div>
+            <!--click llama a abrirmodificarfoto en el componente de esta vista--><button
+                type="button"
+                class="btn-cambiar-foto"
+                *ngIf="usuario.conectado"
+                (click)="abrirModificarFoto()">
+              Cambiar foto
+            </button>
+          </div>
+
+<!--click llama a manejarconexion en el componente de esta vista--><button
+  type="button"
+  class="btn-conectarse"
+  [disabled]="cerrandoSesion"
+  (click)="manejarConexion()">
+
+  {{ cerrandoSesion
+      ? 'Desconectando…'
+      : (usuario.conectado ? 'Desconectar' : 'Conectarse') }}
+</button>
+        </div>
+      </div>
+    </header>
+
+    <!--area de contenidos-->
+    <main class="area-contenidos">
+      <router-outlet (activate)="contenidoActivo = true" (deactivate)="contenidoActivo = false"></router-outlet>
+
+      <!--pantalla de inicio-->
+      <section class="bienvenida" *ngIf="!contenidoActivo">
+        <img src="logo-verde.png" alt="" class="bienvenida-logo" />
+        <h1>{{ usuario.conectado ? 'Hola, ' + usuario.nombreCompleto : 'Bienvenido a la biblioteca' }}</h1>
+        <p>{{ usuario.conectado ? 'Elija una opción del menú para empezar.' : 'Conéctese para acceder a sus opciones.' }}</p>
+      </section>
+    </main>
+
+  </div>
+
+  <!--modal de login b-3.1-->
+  <!--el componente hijo envia eventos al padre para continuar la operacion--><app-login
+    *ngIf="mostrarModalLogin"
+    (conectado)="loginCorrecto($event)"
+    (cancelar)="cancelarLogin()">
+  </app-login>
+
+  <!--modal para modificar la foto b-3.2-->
+  <!--el componente hijo envia eventos al padre para continuar la operacion--><app-modificar-foto
+    *ngIf="mostrarModalFoto"
+    (fotoModificada)="fotoModificada()"
+    (cancelar)="cancelarModificarFoto()">
+  </app-modificar-foto>
+</div>

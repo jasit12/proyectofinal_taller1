@@ -1,0 +1,9 @@
+<!--flujo: los eventos de esta vista llaman a tipos-form.ts; los datos del componente actualizan la pantalla-->
+<!--formulario de tipos-->
+<!--keydown.escape llama a cerrar en el componente de esta vista--><div class="modal-fondo" (keydown.escape)="cerrar()"><div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="catalogo-titulo" [attr.aria-busy]="guardando">
+ <h2 id="catalogo-titulo" class="modal-titulo">{{registro?'Modificar':'Adicionar'}} tipo</h2>
+ <div class="campo"><label for="catalogo-nombre">Nombre de tipo</label><!--keyup.enter llama a pedirguardar en el componente de esta vista--><input type="text" id="catalogo-nombre" [(ngModel)]="datos.nombre" maxlength="40" [disabled]="guardando" (keyup.enter)="pedirGuardar()"></div>
+ <div class="campo"><div class="opciones"><label><input id="catalogo-sw" type="checkbox" [ngModel]="datos.sw===1" (ngModelChange)="datos.sw=$event?1:0" [disabled]="guardando"> Con documento</label></div></div>
+ <p class="mensaje-error" role="alert" *ngIf="errorLocal||error">{{errorLocal||error}}</p>
+ <div class="modal-botones"><!--click llama a cerrar en el componente de esta vista--><button class="btn-claro" type="button" [disabled]="guardando" (click)="cerrar()">Cancelar</button><!--click llama a pedirguardar en el componente de esta vista--><button class="btn-primario" type="button" [disabled]="guardando" (click)="pedirGuardar()">{{guardando?'Guardando…':registro?'Modificar':'Guardar'}}</button></div>
+</div></div>

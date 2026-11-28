@@ -1,0 +1,11 @@
+<!--flujo: los eventos de esta vista llaman a autores-form.ts; los datos del componente actualizan la pantalla-->
+<!--formulario de autores-->
+<!--keydown.escape llama a cerrar en el componente de esta vista--><div class="modal-fondo" (keydown.escape)="cerrar()"><div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="catalogo-titulo" [attr.aria-busy]="guardando">
+ <h2 id="catalogo-titulo" class="modal-titulo">{{registro?'Modificar':'Adicionar'}} autor</h2>
+ <div class="campo"><label for="catalogo-nombre">Nombre</label><input type="text" id="catalogo-nombre" [(ngModel)]="datos.nombre" maxlength="60" [disabled]="guardando" ></div>
+ <div class="campo"><label for="catalogo-ap">Ap. Paterno</label><input type="text" id="catalogo-ap" [(ngModel)]="datos.ap" maxlength="40" [disabled]="guardando"></div>
+ <div class="campo"><label for="catalogo-am">Ap. Materno</label><input type="text" id="catalogo-am" [(ngModel)]="datos.am" maxlength="40" [disabled]="guardando"></div>
+ <div class="campo"><span>Género</span><div class="opciones"><label><input type="radio" name="genero" value="M" [(ngModel)]="datos.genero" [disabled]="guardando"> Masculino</label><label><input type="radio" name="genero" value="F" [(ngModel)]="datos.genero" [disabled]="guardando"> Femenino</label></div></div>
+ <p class="mensaje-error" role="alert" *ngIf="errorLocal||error">{{errorLocal||error}}</p>
+ <div class="modal-botones"><!--click llama a cerrar en el componente de esta vista--><button class="btn-claro" type="button" [disabled]="guardando" (click)="cerrar()">Cancelar</button><!--click llama a pedirguardar en el componente de esta vista--><button class="btn-primario" type="button" [disabled]="guardando" (click)="pedirGuardar()">{{guardando?'Guardando…':registro?'Modificar':'Guardar'}}</button></div>
+</div></div>

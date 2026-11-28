@@ -1,0 +1,2 @@
+<!--b-20.1: visualiza el pdf dentro del area de contenido-->
+<section><h1>Vista del ejemplar seleccionado</h1><a routerLink="/busquedas">Volver a la búsqueda</a><p *ngIf="cargando">Cargando documento…</p><p class="mensaje-error" role="alert" *ngIf="error">{{error}}</p><iframe *ngIf="documento" [src]="documento" title="Documento digital PDF"></iframe></section>

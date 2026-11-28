@@ -1,0 +1,219 @@
+<!--flujo: los eventos de esta vista llaman a persona-form-dialog.ts; los datos del componente actualizan la pantalla-->
+<!--formulario b-4.1 y b-4.2-->
+<!--keydown.escape llama a cancelarformulario en el componente de esta vista--><div
+  class="modal-fondo"
+  (keydown.escape)="cancelarFormulario()">
+
+  <div
+    class="modal-caja"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="form-titulo">
+
+    <h2
+      class="modal-titulo"
+      id="form-titulo">
+      {{ modo === 'nuevo'
+        ? 'Adicionar nueva persona'
+        : 'Modificar datos de la persona' }}
+    </h2>
+
+    <div class="campo">
+      <label for="f-cedula">Cédula</label>
+
+      <input
+        id="f-cedula"
+        type="number"
+        min="1"
+        [(ngModel)]="form.cedula" />
+    </div>
+
+    <div class="campo">
+      <label for="f-nombre">Nombre</label>
+
+      <input
+        id="f-nombre"
+        type="text"
+        maxlength="60"
+        [(ngModel)]="form.nombre" />
+    </div>
+
+    <div class="campo">
+      <label for="f-ap">Ap. Paterno</label>
+
+      <input
+        id="f-ap"
+        type="text"
+        maxlength="40"
+        [(ngModel)]="form.ap" />
+    </div>
+
+    <div class="campo">
+      <label for="f-am">Ap. Materno</label>
+
+      <input
+        id="f-am"
+        type="text"
+        maxlength="40"
+        [(ngModel)]="form.am" />
+    </div>
+
+    <div class="campo">
+      <span class="etiqueta">Género</span>
+
+      <div class="opciones">
+        <label>
+          <input
+            type="radio"
+            name="genero"
+            value="M"
+            [(ngModel)]="form.genero" />
+          Masculino
+        </label>
+
+        <label>
+          <input
+            type="radio"
+            name="genero"
+            value="F"
+            [(ngModel)]="form.genero" />
+          Femenino
+        </label>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="f-tipo">Tipo Personal</label>
+
+      <select
+        id="f-tipo"
+        [(ngModel)]="form.tipoper">
+
+        <option
+          value=""
+          disabled>
+          Seleccione…
+        </option>
+
+        <option value="A">
+          Administrativo
+        </option>
+
+        <option value="P">
+          Público
+        </option>
+
+      </select>
+    </div>
+
+    <div class="campo">
+      <label for="f-foto">Foto</label>
+
+      <div class="fila-foto">
+
+        <input
+          id="f-foto"
+          type="text"
+          readonly
+          [value]="
+            fotoSeleccionada
+              ? fotoSeleccionada.name
+              : (
+                  modo === 'modificar'
+                    ? 'Se mantiene la foto actual'
+                    : 'Foto por defecto'
+                )
+          " />
+
+        <!--click llama a click en el componente de esta vista--><button
+          type="button"
+          class="btn-claro btn-chico"
+          (click)="archivoFoto.click()">
+          Browse
+        </button>
+
+        <!--change llama a elegirfoto en el componente de esta vista--><input
+          #archivoFoto
+          type="file"
+          accept="image/jpeg,image/png"
+          hidden
+          (change)="elegirFoto($event)" />
+
+      </div>
+    </div>
+
+    <div class="campo">
+      <span class="etiqueta">
+        Número Telefónico
+      </span>
+
+      <div class="telefonos">
+
+        <div
+          class="telefono"
+          *ngFor="
+            let t of form.telefonos;
+            let i = index;
+            trackBy: porIndice
+          ">
+
+          <input
+            type="text"
+            maxlength="20"
+            inputmode="tel"
+            [attr.aria-label]="'Teléfono ' + (i + 1)"
+            [(ngModel)]="form.telefonos[i]" />
+
+          <!--click llama a quitartelefono en el componente de esta vista--><button
+            type="button"
+            class="btn-icono"
+            title="Quitar teléfono"
+            [attr.aria-label]="'Quitar teléfono ' + (i + 1)"
+            (click)="quitarTelefono(i)">
+            ✕
+          </button>
+
+        </div>
+
+        <!--click llama a agregartelefono en el componente de esta vista--><button
+          type="button"
+          class="btn-claro btn-chico"
+          (click)="agregarTelefono()">
+          ＋ Agregar teléfono
+        </button>
+
+      </div>
+    </div>
+
+    <div
+      class="mensaje-error"
+      role="alert"
+      *ngIf="errorLocal || error">
+      {{ errorLocal || error }}
+    </div>
+
+    <div class="modal-botones">
+
+      <!--click llama a cancelarformulario en el componente de esta vista--><button
+        type="button"
+        class="btn-claro"
+        [disabled]="guardando"
+        (click)="cancelarFormulario()">
+        Cancelar
+      </button>
+
+      <!--click llama a pedirguardar en el componente de esta vista--><button
+        type="button"
+        class="btn-primario"
+        [disabled]="guardando"
+        (click)="pedirGuardar()">
+        {{ guardando
+          ? 'Guardando…'
+          : (modo === 'nuevo' ? 'Guardar' : 'Modificar') }}
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

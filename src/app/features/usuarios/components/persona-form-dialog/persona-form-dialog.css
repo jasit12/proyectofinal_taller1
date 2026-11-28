@@ -1,0 +1,196 @@
+/*estilos de persona-form-dialog; definen la apariencia de la vista*/
+/*fondo del modal*/
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px;
+  overflow-y: auto;
+  background: rgba(23, 58, 47, 0.55);
+}
+
+/*ventana del formulario*/
+.modal-caja {
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+  padding: 26px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+/*titulo del modal*/
+.modal-titulo {
+  margin: 0 0 14px;
+  font-family: var(--font-titulo);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/*campo del formulario*/
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.campo label,
+.campo .etiqueta {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.campo input[type='text'],
+.campo input:not([type]),
+.campo input[type='date'],
+.campo input[type='number'],
+.campo select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--papel);
+  font-size: 15px;
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 0;
+  background: #fff;
+}
+
+/*campos y detalles de los formularios que reutilizan este dialogo*/
+.campo label { display: grid; gap: 6px; }
+.modal-caja fieldset:not(.sin-borde) { margin: 16px 0 0; padding: 12px; border: 1px solid var(--borde); border-radius: 10px; min-width: 0; }
+.modal-caja legend { padding: 0 6px; font-size: 14px; font-weight: 500; }
+.modal-caja fieldset > label:has(input[type='radio']) { display: inline-flex; align-items: center; gap: 6px; margin-right: 16px; font-size: 14px; }
+.modal-caja .tabla select, .modal-caja fieldset > select { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid var(--borde); border-radius: 10px; background: var(--papel); font-size: 14px; }
+.modal-caja fieldset > select { width: calc(100% - 44px); }
+.modal-caja .tabla { table-layout: fixed; }
+.modal-caja .tabla th, .modal-caja .tabla td { padding: 8px; overflow-wrap: anywhere; }
+.modal-caja .tabla th { white-space: normal; }
+.modal-caja .tabla th:first-child, .modal-caja .tabla th:last-child { width: 48px; }
+.modal-caja .tabla button, .modal-caja fieldset > button, .modal-caja li > button { width: 32px; height: 32px; padding: 0; border: 1px solid var(--borde); border-radius: 8px; background: var(--papel); color: var(--color-primario); cursor: pointer; }
+.modal-caja .tabla button:hover, .modal-caja fieldset > button:hover, .modal-caja li > button:hover { background: var(--bruma); }
+
+/*opciones del formulario*/
+.opciones {
+  display: flex;
+  gap: 20px;
+}
+
+.opciones label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+/*seleccion de foto*/
+.fila-foto {
+  display: flex;
+  gap: 8px;
+}
+
+.fila-foto input[type='text'] {
+  flex: 1;
+  min-width: 0;
+}
+
+/*telefonos*/
+.telefonos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.telefono {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+/*boton de icono*/
+.btn-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.btn-icono:hover {
+  background: var(--bruma);
+  border-color: var(--borde);
+}
+
+/*mensaje de error*/
+.mensaje-error {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FBECEA;
+  color: var(--error);
+  font-size: 14px;
+}
+
+/*botones*/
+.btn-claro {
+  padding: 10px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-primario);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-claro:hover {
+  background: var(--bruma);
+}
+
+.btn-chico {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.btn-primario {
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--color-primario);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primario:hover {
+  background: var(--verde-oscuro);
+}
+
+.modal-botones {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.modal-botones .btn-claro,
+.modal-botones .btn-primario {
+  flex: 1;
+}

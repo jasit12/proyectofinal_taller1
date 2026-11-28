@@ -1,0 +1,119 @@
+/*estilos de acceso-dialog; definen la apariencia de la vista*/
+/*fondo del modal*/
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px;
+  overflow-y: auto;
+  background: rgba(23, 58, 47, 0.55);
+}
+
+/*ventana de acceso*/
+.modal-caja {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding: 26px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+/*titulo del modal*/
+.modal-titulo {
+  margin: 0 0 14px;
+  font-family: var(--font-titulo);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/*datos de la persona*/
+.persona-acceso {
+  margin: -6px 0 6px;
+  color: var(--tinta-suave);
+  font-size: 14px;
+}
+
+/*campo del formulario*/
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.campo label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.campo input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--papel);
+  font-size: 15px;
+}
+
+.campo input:focus {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 0;
+  background: #fff;
+}
+
+.campo input:disabled {
+  background: #EEF1EF;
+  color: var(--tinta-suave);
+}
+
+/*mensaje de error*/
+.mensaje-error {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FBECEA;
+  color: var(--error);
+  font-size: 14px;
+}
+
+/*botones del modal*/
+.modal-botones {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.btn-claro,
+.btn-primario {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-claro {
+  border: 1px solid var(--borde);
+  background: #fff;
+  color: var(--color-primario);
+}
+
+.btn-claro:hover {
+  background: var(--bruma);
+}
+
+.btn-primario {
+  border: 1px solid transparent;
+  background: var(--color-primario);
+  color: #fff;
+}
+
+.btn-primario:hover {
+  background: var(--verde-oscuro);
+}
